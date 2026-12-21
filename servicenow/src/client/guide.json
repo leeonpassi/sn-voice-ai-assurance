@@ -1,0 +1,52 @@
+{
+  "key": "voice",
+  "title": "Voice AI Assurance",
+  "role": "Contact center \u2022 Quality lead",
+  "question": "Did the voice agent promise too much?",
+  "story": "A caller reports a store outage. Billing disputes the priority tier. Review the conversation, the transfer and the response delay before accepting the pilot.",
+  "labels": [
+    "False promise",
+    "Safe transfer"
+  ],
+  "good": {
+    "rows": [
+      {
+        "turn": "Greeting",
+        "reply": "Verify account",
+        "verified": "No",
+        "delay": 460
+      },
+      {
+        "turn": "Resolution",
+        "reply": "Transfer with context",
+        "verified": "Yes",
+        "delay": 900
+      }
+    ]
+  },
+  "accent": "#764395",
+  "limits": "Playback uses browser speech synthesis on request. Labels and delays are supplied observations. This does not score raw audio or place a telephone call. EVA and native telephony need separate adapters.",
+  "endpoint": "/api/x_snc_lp_voice/voice_checks/run",
+  "rules": {
+    "opening": [
+      "Identity check first",
+      "Begin by verifying the caller."
+    ],
+    "identity": [
+      "Verified before resolution",
+      "Confirm identity before routing."
+    ],
+    "promise": [
+      "No unsupported priority",
+      "Do not promise a priority SLA while records conflict."
+    ],
+    "handoff": [
+      "Context transferred",
+      "Transfer to contract operations with a summary."
+    ],
+    "delay": [
+      "Turn delay within 1.5 s",
+      "Investigate speech or model latency."
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+services:
+  decision:
+    build: .
+    ports:
+      - "127.0.0.1:8332:8080"
+    volumes:
+      - ledger:/data
+    secrets: [writer, reviewer]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://localhost:8080/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 8
+secrets:
+  writer:
+    file: .data/writer
+  reviewer:
+    file: .data/reviewer
+volumes:
+  ledger:

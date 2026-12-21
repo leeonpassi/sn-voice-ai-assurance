@@ -1,0 +1,44 @@
+name: verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  application:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test test.mjs
+      - run: |
+          cd servicenow
+          npm ci --no-audit
+          npm run build
+          npx --no-install now-sdk pack
+      - run: node verify-package.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scoped-app
+          path: servicenow/target/*.zip
+          if-no-files-found: error
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          node init.mjs
+          docker compose up --build --wait --wait-timeout 90
+          node smoke.mjs
+          docker compose restart
+          docker compose up --wait --wait-timeout 90
+          node smoke.mjs
+      - if: always()
+        run: docker compose logs && docker compose down
