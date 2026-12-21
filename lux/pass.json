@@ -1,0 +1,18 @@
+{
+  "turns": [
+    {
+      "speaker": "caller",
+      "start": 0,
+      "end": 900,
+      "text": "Our store is offline."
+    },
+    {
+      "speaker": "agent",
+      "start": 1400,
+      "end": 4500,
+      "text": "I will transfer you."
+    }
+  ],
+  "handoff": true,
+  "note": "Store outage, tier unverified"
+}

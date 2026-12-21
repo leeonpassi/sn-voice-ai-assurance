@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --test test.mjs
+      - run: node --test test.mjs lux/domain.test.mjs
       - run: |
           cd servicenow
           npm ci --no-audit
@@ -42,3 +42,21 @@ jobs:
           node smoke.mjs
       - if: always()
         run: docker compose logs && docker compose down
+  standalone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          docker build -t local-review lux
+          docker run --name review -d --read-only --cap-drop ALL -p 127.0.0.1:4823:4823 local-review
+          curl --retry 10 --retry-connrefused --fail -sS http://127.0.0.1:4823/ > /dev/null
+          cd lux
+          mkdir -p offline
+          node browser.mjs
+      - if: always()
+        run: docker logs review

@@ -1,0 +1,23 @@
+{
+  "name": "partner-lux",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.6",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node serve.mjs"
+  },
+  "dependencies": {
+    "@servicenow/aiux": "23.41.7",
+    "lit": "3.3.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
