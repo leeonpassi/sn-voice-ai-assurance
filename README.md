@@ -1,3 +1,13 @@
+# Voice AI Assurance Live
+
+Review actual transcript timing and unresolved customer turns.
+
+**[Download ServiceNow update set](https://github.com/leeonpassi/sn-voice-ai-assurance/releases/download/live-v1.0.0/x_snc_wf_voice.xml)** · [Installation and workflow guide](live/README.md) · [Source](live/)
+
+Import the XML in a development instance, preview and commit, then open **Voice AI Assurance → Live workspace**. The scoped app runs on ServiceNow and saves review outcomes. The earlier project below is separate and is not required for this release.
+
+---
+
 # Voice AI Assurance
 
 [![Verify](https://github.com/leeonpassi/sn-voice-ai-assurance/actions/workflows/check.yml/badge.svg)](https://github.com/leeonpassi/sn-voice-ai-assurance/actions/workflows/check.yml)
